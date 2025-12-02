@@ -1,0 +1,11 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "namespace": "",
+  "sfdcLoginUrl": "https://dataenrichment-dev-ed.trailblaze.my.salesforce.com",
+  "sourceApiVersion": "65.0"
+}
