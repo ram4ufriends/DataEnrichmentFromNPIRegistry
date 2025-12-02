@@ -45,12 +45,13 @@ public with sharing class CaseEnrichmentQueueable implements Queueable, Database
         accountsToUpsert.put(accountRecord.NPI_Number__c, accountRecord);
     }
 
-    // Enrich Case record from NPI Response
+    // Enrich Case record from NPI Service Response
     private void populateCaseRecord(Case caseRecord, NPIRegistryService.NPIRegistryResponse npiResponse) {
         Case caseToUpdate = new Case(Id = caseRecord.Id);
         // Account record is not yet inserted as we bulkified the DML statements, so use external id to populate AccountId on Case
         caseToUpdate.Account = new Account(NPI_Number__c = caseRecord.NPI_Number__c);
         // Use NPI Response if first_name and last_name is available, if not retain current case web name
+        // I assume SuppliedName is the Web Name from the requirement, if not we can replace SuppliedName with Web_Name__c custom field
         caseToUpdate.SuppliedName = npiResponse.getAuthorizedOfficialName() ?? caseRecord.SuppliedName;
         casesToUpdate.add(caseToUpdate);
     }

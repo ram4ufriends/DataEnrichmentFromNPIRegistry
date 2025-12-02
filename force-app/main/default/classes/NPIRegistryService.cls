@@ -49,6 +49,7 @@ public class NPIRegistryService {
     public class NPIRegistryResponse {
         public List<NPIResult> results;
 
+        // Below methods encapsulate the response fields to make it easier to use in the calling class
         public String getOrganizationName() {
             return results[0].basic?.organization_name;
         }
@@ -58,6 +59,7 @@ public class NPIRegistryService {
         }
 
         public NPIAddress getPrimaryPracticeLocation() {
+            // Should we look through addresses or practiceLocations? As practiceLocations is empty most of the times, I have used addresses
             for (NPIAddress address : results[0].addresses) {
                 if ('LOCATION' == address.address_purpose) {
                     return address;
