@@ -1,7 +1,7 @@
 public with sharing class CaseEnrichmentQueueable implements Queueable, Database.AllowsCallouts {
     List<Case> inputCases;
     List<Case> casesToUpdate = new List<Case>();
-    Map<Decimal, Account> accountsToUpsert = new Map<Decimal, Account>();
+    Map<String, Account> accountsToUpsert = new Map<String, Account>();
 
     public CaseEnrichmentQueueable(List<Case> cases) {
         this.inputCases = cases;
@@ -18,7 +18,7 @@ public with sharing class CaseEnrichmentQueueable implements Queueable, Database
     }
 
     public void enrichFromNPIService(Case caseRecord) {
-        NPIRegistryService.NPIRegistryResponse npiResponse = NPIRegistryService.getNPIRegistryInfo(Integer.valueOf(caseRecord.NPI_Number__c));
+        NPIRegistryService.NPIRegistryResponse npiResponse = NPIRegistryService.getNPIRegistryInfo(caseRecord.NPI_Number__c);
         if (npiResponse == null) {
             return; // Return in case of an issue with NPI Service. Error is logged already in the Service class
         }

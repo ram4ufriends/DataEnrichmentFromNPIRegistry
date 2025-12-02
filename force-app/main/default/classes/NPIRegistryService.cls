@@ -4,8 +4,10 @@ public class NPIRegistryService {
     static final String NPI_REGISTRY_ENDPOINT = 'https://npiregistry.cms.hhs.gov/api/?version=2.1&number=';
     static final String API_NAME = 'NPIRegistry';
     
-    public static NPIRegistryResponse getNPIRegistryInfo(Integer npiNumber) {
-        validateNPINumber(npiNumber);
+    public static NPIRegistryResponse getNPIRegistryInfo(String npiNumber) {
+        if (!validateNPINumber(npiNumber)) {
+            return null;
+        }
         HttpRequest req = new HttpRequest();
         String endpoint = NPI_REGISTRY_ENDPOINT + npiNumber; 
         req.setEndpoint(endpoint);
@@ -32,10 +34,12 @@ public class NPIRegistryService {
         return null;
     }
 
-    private static void validateNPINumber(Integer npiNumber) {
+    private static Boolean validateNPINumber(String npiNumber) {
         if (npiNumber == null) {
             logError('Invalid NPI Number provided: ' + npiNumber, null);
+            return false;
         }
+        return true;
     }
 
     private static void logError(String message, String details) {

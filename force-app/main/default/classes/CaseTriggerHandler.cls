@@ -3,7 +3,7 @@ public with sharing class CaseTriggerHandler {
     public static void handleAfterInsert(List<Case> newCases) {
         List<Case> casesWithNPINumber = new List<Case>();
         for (Case caseRecord : newCases) {
-            if (caseRecord.NPI_Number__c != null) {
+            if (String.isNotBlank(caseRecord.NPI_Number__c)) {
                 casesWithNPINumber.add(caseRecord);
             }
         }

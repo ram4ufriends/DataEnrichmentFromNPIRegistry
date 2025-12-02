@@ -5,6 +5,7 @@
     <columns>API_Name__c</columns>
     <columns>Error_Message__c</columns>
     <columns>Error_Details__c</columns>
+    <columns>CREATED_DATE</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>
 </ListView>
