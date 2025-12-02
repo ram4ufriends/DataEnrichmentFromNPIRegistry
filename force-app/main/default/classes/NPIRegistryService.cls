@@ -13,6 +13,7 @@ public class NPIRegistryService {
 
         try {
             Http http = new Http();
+            // Ideal to have a BaseCalloutService framework that handles all the outgoing calls from the application
             HttpResponse res = http.send(req);
 
             if (res.getStatusCode() == 200) {
@@ -45,11 +46,11 @@ public class NPIRegistryService {
         public List<NPIResult> results;
 
         public String getOrganizationName() {
-            return results[0].basic.organization_name;
+            return results[0].basic?.organization_name;
         }
 
         public String getAuthorizedOfficialName() {
-            return results[0].basic.authorized_official_first_name + ' ' + results[0].basic.authorized_official_last_name;
+            return results[0].basic?.authorized_official_first_name + ' ' + results[0].basic?.authorized_official_last_name;
         }
 
         public NPIAddress getPrimaryPracticeLocation() {
